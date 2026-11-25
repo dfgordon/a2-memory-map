@@ -1,0 +1,28 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema",
+    "$id": "https://github.com/dfgordon/a2-memory-map/src/vendors.schema.json",
+    "title": "Apple II Vendor Docstrings",
+    "description": "vendor docstrings associated with Apple II ROM addresses",
+    "type": "object",
+    "patternProperties": {
+        "^0x[0-9a-fA-F]{4}$": {
+            "type": "object",
+            "properties": {
+                "ctx": {
+                    "type": "string",
+                    "pattern": "^(Applesoft|Monitor|Integer BASIC|DOS 3.3|ProDOS|Enhanced Apple //e or higher( needed for \\[[0-9]\\])?)(\\s*[|&]\\s*(Applesoft|Monitor|Integer BASIC|DOS 3.3|ProDOS|Enhanced Apple //e or higher( needed for \\[[0-9]\\])?))*$"
+                },
+                "docstr": {
+                    "type": "array"
+                },
+                "vendor": {
+                    "type": "string"
+                }
+            },
+            "required": [
+                "docstr",
+                "vendor"
+            ]
+        }
+    }
+}

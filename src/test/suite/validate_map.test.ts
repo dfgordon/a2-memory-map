@@ -1,14 +1,29 @@
 import Ajv from "ajv";
 import * as assert from 'assert';
-import * as memmap from "../../map.json";
-import * as memmap_schema from "../../map.schema.json";
+import memmap from "../../map.json";
+import memmap_schema from "../../map.schema.json";
+import vendors from "../../vendors.json";
+import vendors_schema from "../../vendors.schema.json";
 
 const ajv = new Ajv();
 
 describe("json_schema", async function () {
     
-    it("validate", async function () {
+    it("validate_mem", async function () {
         if (!ajv.validate(memmap_schema, memmap)) {
+            let report = "";
+            if (ajv.errors) {
+                for (const err of ajv.errors) {
+                    report += err.message;
+                    report += "\n";
+                }
+            }
+            assert.fail(report)
+        }
+    });
+
+    it("validate_ven", async function () {
+        if (!ajv.validate(vendors_schema, vendors)) {
             let report = "";
             if (ajv.errors) {
                 for (const err of ajv.errors) {

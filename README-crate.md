@@ -38,7 +38,7 @@ The argument `addr` can range from -32767 to 65535.  As an example `get_one(0xfd
 ```js
 {
   brief: 'Print character in A',
-  desc: 'Invoke output routine whose address is in (56).  Usually prints character in A.',
+  desc: 'Invoke output routine whose address is in (54).  Usually prints character in A.',
   label: 'COUT',
   type: 'ROM routine'
 }

@@ -1,4 +1,5 @@
-import * as memmap from "./map.json"
+import memmap from "./map.json"
+import vendors from "./vendors.json"
 
 export interface AddressInfo {
     brief: string | undefined,
@@ -8,6 +9,12 @@ export interface AddressInfo {
     note: string | undefined,
     subctx: string | undefined,
     type: string
+}
+
+export interface VendorDocs {
+    ctx: string | undefined,
+    docstr: string,
+    vendor: string
 }
 
 function get_contextual_str(str: string, count: number): string {
@@ -92,4 +99,18 @@ export function get_one_and_split(addr: number): Array<AddressInfo> | undefined 
         return ans;
     }
     return undefined
+}
+
+export function get_all_vendor_docs(): Map<string, VendorDocs> {
+    let m = new Map<string, VendorDocs>();
+    for (const [key, obj] of Object.entries(vendors)) {
+        if (obj instanceof Object) {
+            m.set(key, {
+                ctx: 'ctx' in obj ? obj.ctx : undefined,
+                docstr: obj.docstr.join('\n'),
+                vendor: obj.vendor,
+            });
+        }
+    }
+    return m;
 }

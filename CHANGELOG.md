@@ -13,6 +13,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 * Update entries: COUT,RDKEY,GETLN
 * Provide JSON schema for the map
 
+### New Features
+
+* Data includes authentic vendor docstrings
+* Bindings to retrieve vendor docstrings
+* Rust build generates native code from `src/*.json`
+    - eliminates runtime parsing and dependencies
+
+### New Behaviors
+
+* Bumped rust edition to 2024
+* Set the MSRV to 1.85
+
 ## [1.0.4] - 2024-05-17
 
 Add the rust binding

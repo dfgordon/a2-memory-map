@@ -7,23 +7,41 @@
         "label": "USR",
         "type": "vector"
     },
-    "0x0011": {
-        "brief": "FAC flag",
+    "0x0010": {
+        "brief": "DIM flag",
         "ctx": "Applesoft",
+        "subctx": "variables",
+        "desc": "Remember whether a pointer is being requested for DIM or not.",
+        "label": "DIMFLG",
+        "type": "byte value"
+    },
+    "0x0011": {
+        "brief": "type of value",
+        "ctx": "Applesoft",
+        "subctx": "variables",
         "desc": "type of value in FAC, 0=number, $FF=string",
         "label": "VALTYP",
         "type": "byte value"
     },
-    "0x0016": {
-        "brief": "FP compare parameter",
+    "0x0013": {
         "ctx": "Applesoft",
-        "desc": "Code related to floating point comparison routine",
+        "desc": "flags for crunching reserved words",
+        "label": "DORES",
+        "type": "byte value"
+    },
+    "0x0016": {
+        "brief": "FP compare mask",
+        "ctx": "Applesoft",
+        "subctx": "FP",
+        "desc": "mask bits identifying a relational operator, also used in determining sign of tangent",
+        "label": "DOMASK",
         "type": "byte value"
     },
     "0x001a": {
         "brief": "Hi-res pointer",
         "ctx": "Applesoft",
         "desc": "Can point to screen byte or shape table entry",
+        "subctx": "hi-res",
         "label": "HSHAPE",
         "type": "word"
     },
@@ -31,47 +49,63 @@
         "ctx": "Applesoft",
         "desc": "Color masking byte",
         "subctx": "hi-res",
+        "label": "HCOLOR1",
+        "type": "byte value"
+    },
+    "0x001d": {
+        "brief": "line drawing iterator",
+        "ctx": "Applesoft",
+        "desc": "used to count iterations while drawing a line",
+        "subctx": "hi-res",
+        "label": "HCOUNT",
         "type": "byte value"
     },
     "0x0020": {
+        "ctx": "Monitor",
         "brief": "Sets left margin of text display",
         "desc": "Sets left margin of text display. Range 0-39.",
         "label": "WNDLFT",
         "type": "byte value"
     },
     "0x0021": {
+        "ctx": "Monitor",
         "brief": "Sets width of text display",
         "desc": "Sets width of text display. Range 1-40.",
         "label": "WNDWDTH",
         "type": "byte value"
     },
     "0x0022": {
+        "ctx": "Monitor",
         "brief": "Sets top margin of text display",
         "desc": "Sets top margin of text display. Range 0-23.",
         "label": "WNDTOP",
         "type": "byte value"
     },
     "0x0023": {
+        "ctx": "Monitor",
         "brief": "Sets bottom margin of text display",
         "desc": "Sets bottom margin of text display. Range 0-24.",
         "label": "WNDBTM",
         "type": "byte value"
     },
     "0x0024": {
+        "ctx": "Monitor",
         "brief": "Horizontal position of the cursor",
         "desc": "Horizontal position of the cursor. Range 0-39.",
         "label": "CH",
         "type": "byte value"
     },
     "0x0025": {
+        "ctx": "Monitor",
         "brief": "Vertical position of the cursor",
         "desc": "Vertical position of the cursor. Range 0-23.",
         "label": "CV",
         "type": "byte value"
     },
     "0x0026": {
+        "brief": "hi-res row address",
         "ctx": "Applesoft",
-        "desc": "hi-res row address",
+        "desc": "hi-res row address, also called GBASL, GBASH",
         "label": "ROWADR",
         "subctx": "hi-res",
         "type": "word"
@@ -83,6 +117,7 @@
         "type": "word"
     },
     "0x002b": {
+        "ctx": "DOS 3.3",
         "desc": "Boot slot times 16.",
         "label": "SLOT",
         "type": "byte value"
@@ -105,12 +140,19 @@
     "0x0030": {
         "ctx": "Applesoft",
         "desc": "Bit mask for HPLOT from x%7",
-        "label": "HPLTMSK",
+        "label": "HMASK",
         "subctx": "hi-res",
         "type": "byte value"
     },
+    "0x0031": {
+        "ctx": "Monitor",
+        "desc": "Monitor mode flag",
+        "label": "MODE",
+        "type": "byte value"
+    },
     "0x0032": {
-        "desc": "Text output format.",
+        "brief": "Text output mask",
+        "desc": "Text output mask, normal=$ff, flash=$7f, inf=$3f.",
         "label": "INVFLG",
         "type": "byte value"
     },
@@ -132,12 +174,14 @@
         "type": "byte value"
     },
     "0x0036": {
-        "desc": "Address of output device.",
+        "brief": "Output hook",
+        "desc": "Address of character output routine.",
         "label": "CSW",
         "type": "word"
     },
     "0x0038": {
-        "desc": "Address of input device.",
+        "brief": "Input hook",
+        "desc": "Address of character input routine.",
         "label": "KSW",
         "type": "word"
     },
@@ -149,14 +193,14 @@
     },
     "0x003c": {
         "brief": "source start for AUXMOVE",
-        "desc": "Source starting address for AUXMOVE.",
-        "label": "A1",
+        "desc": "Source starting address for AUXMOVE, also Monitor general purpose A1.",
+        "label": "MVSRC",
         "type": "word"
     },
     "0x003e": {
         "brief": "source end for AUXMOVE",
-        "desc": "Source ending address for AUXMOVE.",
-        "label": "A2",
+        "desc": "Source ending address for AUXMOVE, inclusive, also Monitor general purpose A2.",
+        "label": "MVEND",
         "type": "word"
     },
     "0x0040": {
@@ -167,15 +211,15 @@
     },
     "0x0042": {
         "brief": "dest start for AUXMOVE",
-        "desc": "Destination starting address for AUXMOVE.",
-        "label": "A4",
+        "desc": "Destination starting address for AUXMOVE, also Monitor general purpose A4.",
+        "label": "MVDST",
         "type": "word"
     },
     "0x0044": {
         "ctx": "Monitor",
         "desc": "Used by Monitor.",
         "label": "A5",
-        "type": "word"
+        "type": "byte value"
     },
     "0x004a": {
         "ctx": "Integer BASIC",
@@ -190,7 +234,8 @@
         "type": "word"
     },
     "0x004e": {
-        "desc": "Random number field.",
+        "brief": "Random number",
+        "desc": "incremented while waiting for a keypress to provide a random number",
         "label": "RND",
         "type": "word"
     },
@@ -213,10 +258,37 @@
         "label": "LASTPT",
         "type": "byte value"
     },
+    "0x0054": {
+        "ctx": "Applesoft",
+        "brief": "temporary storage",
+        "desc": "temporary space for string descriptor",
+        "label": "TEMPST1",
+        "type": "vector"
+    },
+    "0x0057": {
+        "ctx": "Applesoft",
+        "brief": "temporary storage",
+        "desc": "temporary space for string descriptor",
+        "label": "TEMPST2",
+        "type": "vector"
+    },
+    "0x005a": {
+        "ctx": "Applesoft",
+        "brief": "temporary storage",
+        "desc": "temporary space for string descriptor",
+        "label": "TEMPST3",
+        "type": "vector"
+    },
     "0x005e": {
         "ctx": "Applesoft",
         "desc": "temp string pointer",
         "label": "INDEX",
+        "type": "word"
+    },
+    "0x0060": {
+        "ctx": "Applesoft",
+        "desc": "move strings destination",
+        "label": "DSTPTR",
         "type": "word"
     },
     "0x0067": {
@@ -238,14 +310,16 @@
         "type": "word"
     },
     "0x006d": {
+        "brief": "End of array space.",
         "ctx": "Applesoft",
-        "desc": "End of array space.",
+        "desc": "End of array space, also lower bound of string space, which grows downward.",
         "label": "STREND",
         "type": "word"
     },
     "0x006f": {
+        "brief": "Start of string space.",
         "ctx": "Applesoft",
-        "desc": "Start of string space.",
+        "desc": "Start of string space, decreases as new strings are added, initially FRETOP=MEMSIZ.",
         "label": "FRETOP",
         "type": "word"
     },
@@ -256,8 +330,9 @@
         "type": "word"
     },
     "0x0073": {
+        "brief": "End of variable space, `HIMEM`.",
         "ctx": "Applesoft",
-        "desc": "End of variable space, `HIMEM`.",
+        "desc": "End of variable space, exclusive, set by `HIMEM`.",
         "label": "MEMSIZ",
         "type": "word"
     },
@@ -399,9 +474,38 @@
         "label": "VAL",
         "type": "word"
     },
+    "0x00d0": {
+        "ctx": "Applesoft",
+        "subctx": "hi-res",
+        "desc": "hi-res horizontal step",
+        "label": "HGRDX",
+        "type": "word"
+    },
+    "0x00d2": {
+        "ctx": "Applesoft",
+        "subctx": "hi-res",
+        "desc": "hi-res vertical step",
+        "label": "HGRDY",
+        "type": "byte value"
+    },
+    "0x00d3": {
+        "ctx": "Applesoft",
+        "subctx": "hi-res",
+        "desc": "hi-res quadrant",
+        "label": "HGRQUAD",
+        "type": "byte value"
+    },
+    "0x00d4": {
+        "ctx": "Applesoft",
+        "subctx": "hi-res",
+        "desc": "used for hi-res shapes and lines",
+        "label": "HGRE",
+        "type": "word"
+    },
     "0x00d6": {
         "ctx": "Applesoft",
         "desc": "`RUN` flag.",
+        "label": "AUTORUN",
         "type": "byte value"
     },
     "0x00d8": {
@@ -423,7 +527,7 @@
     },
     "0x00dc": {
         "ctx": "Applesoft | Integer BASIC",
-        "desc": "address of error | current line number",
+        "desc": "TXTPTR associated with error | current line number",
         "label": "ERRPOS | CURLIN",
         "type": "word"
     },
@@ -441,23 +545,30 @@
     },
     "0x00e0": {
         "ctx": "Applesoft",
+        "subctx": "hi-res",
         "desc": "Last `HPLOT` x coordinate.",
+        "label": "HGRX",
         "type": "word"
     },
     "0x00e2": {
         "ctx": "Applesoft",
+        "subctx": "hi-res",
         "desc": "Last `HPLOT` y coordinate.",
+        "label": "HGRY",
         "type": "byte value"
     },
     "0x00e4": {
         "ctx": "Applesoft | Integer BASIC",
+        "subctx": "hi-res | parsing",
         "desc": "color masking byte | line number address",
+        "label": "HGRCOLOR | LINADR",
         "type": "byte value | word"
     },
     "0x00e5": {
         "ctx": "Applesoft",
         "desc": "INT(hi-res x coordinate / 7)",
         "subctx": "hi-res",
+        "label": "HGRHORIZ",
         "type": "byte value"
     },
     "0x00e6": {
@@ -465,20 +576,24 @@
         "ctx": "Applesoft",
         "desc": "High resolution plotting page, $20 for page 1, $40 for page 2.",
         "subctx": "hi-res",
+        "lable": "HGRPAGE",
         "type": "byte value"
     },
     "0x00e7": {
         "desc": "`SCALE` value",
+        "subctx": "hi-res",
         "label": "SCALE",
         "type": "byte value"
     },
     "0x00e8": {
         "desc": "Address of shape table.",
+        "subctx": "hi-res",
         "label": "SHADDR",
         "type": "word"
     },
     "0x00ea": {
         "brief": "hi-res collision flag",
+        "subctx": "hi-res",
         "desc": "High resolution graphics collision flag.",
         "type": "byte value"
     },
@@ -487,16 +602,28 @@
         "label": "SPDBYT",
         "type": "byte value"
     },
+    "0x00f2": {
+        "desc": "trace on/off flag",
+        "label": "TRCFLG",
+        "type": "byte value"
+    },
     "0x00f3": {
-        "desc": "Mask for `FLASH`.",
-        "label": "ORMASK",
+        "brief": "Mask for `FLASH`.",
+        "desc": "Mask for flashing text, flash = $40, no-flash = $00",
+        "label": "FLASH",
         "type": "byte value"
     },
     "0x00f4": {
-        "ctx": "Integer BASIC",
-        "desc": "Floating point register 2",
-        "label": "FP2",
-        "type": "float32"
+        "ctx": "Applesoft | Integer BASIC",
+        "desc": "character pointer backing | Floating point register 2",
+        "label": "TXTPSV | FP2",
+        "type": "word | float32"
+    },
+    "0x00f6": {
+        "ctx": "Applesoft",
+        "desc": "current line backing",
+        "label": "CURLSV",
+        "type": "word"
     },
     "0x00f8": {
         "brief": "save stack pointer | floating point register 1",
@@ -507,6 +634,7 @@
     },
     "0x00f9": {
         "ctx": "Applesoft",
+        "subctx": "hi-res",
         "desc": "`ROT` value",
         "label": "ROT",
         "type": "byte value"
@@ -544,34 +672,43 @@
     "0x03f0": {
         "brief": "address of `BRK` handler",
         "desc": "Address of subroutine handling `BRK` requests.",
+        "label": "BRKV",
         "type": "word"
     },
     "0x03f2": {
         "brief": "address of `Reset` handler",
         "desc": "Address of program taking control after `Reset`",
+        "label": "SOFTEV",
         "type": "word"
     },
     "0x03f4": {
         "desc": "Power-up byte",
+        "label": "PWREDUP",
         "type": "byte value"
     },
     "0x03f5": {
         "brief": "`&` vector",
         "desc": "Action to take upon issuing `&` command",
+        "label": "AMPERV",
         "type": "vector"
     },
     "0x03f8": {
         "brief": "`Ctrl-Y` vector",
-        "desc": "Action to take upon issuing `Ctrl-Y`",
+        "ctx": "Monitor",
+        "desc": "Action to take upon issuing `Ctrl-Y` in Monitor",
+        "label": "USRADDR",
         "type": "vector"
     },
     "0x03fb": {
-        "brief": "interrupt vector",
+        "brief": "NMI handler",
         "desc": "Action to take upon non-maskable interrupt",
+        "label": "NMI",
         "type": "vector"
     },
     "0x03fe": {
-        "desc": "Address of interrupt handler",
+        "brief": "IRQ handler",
+        "desc": "Action to take upon interrupt request",
+        "label": "IRQADDR",
         "type": "vector"
     },
     "0x9d01": {
@@ -696,63 +833,63 @@
         "brief": "read keyboard | PAGE2 normal",
         "ctx": "Enhanced Apple //e or higher needed for [2]",
         "desc": "Overloaded. [1] read the keyboard (read) [2] Set PAGE2 function to normal (write)",
-        "label": "80STORE",
+        "label": "CLR80COL",
         "type": "soft switch"
     },
     "0xc001": {
         "brief": "PAGE2 controls display bank",
         "ctx": "Enhanced Apple //e or higher",
         "desc": "Set PAGE2 function to control the memory bank used for display storage, write only.",
-        "label": "80STORE",
+        "label": "SET80COL",
         "type": "soft switch"
     },
     "0xc002": {
         "brief": "read from main memory",
         "ctx": "Enhanced Apple //e or higher",
         "desc": "Read from main memory, write only.",
-        "label": "RAMRD",
+        "label": "RDMAIN",
         "type": "soft switch"
     },
     "0xc003": {
         "brief": "read from auxiliary memory",
         "ctx": "Enhanced Apple //e or higher",
         "desc": "Read from auxiliary memory, write only.",
-        "label": "RAMRD",
+        "label": "RDAUX",
         "type": "soft switch"
     },
     "0xc004": {
         "brief": "write to main memory",
         "ctx": "Enhanced Apple //e or higher",
         "desc": "Write to main memory, write only.",
-        "label": "RAMWRT",
+        "label": "WRMAIN",
         "type": "soft switch"
     },
     "0xc005": {
         "brief": "write to auxiliary memory",
         "ctx": "Enhanced Apple //e or higher",
         "desc": "Write to auxiliary memory, write only.",
-        "label": "RAMWRT",
+        "label": "WRAUX",
         "type": "soft switch"
     },
     "0xc006": {
-        "brief": "internal ROM",
+        "brief": "peripheral card CX00 ROM",
         "ctx": "Enhanced Apple //e or higher",
-        "desc": "Map to internal ROM, write only.",
-        "label": "SLOTCXROM",
+        "desc": "Map to peripheral card CX00 ROM, write only.",
+        "label": "SETSLTCX",
         "type": "soft switch"
     },
     "0xc007": {
-        "brief": "peripheral card ROM",
+        "brief": "internal CX00 ROM",
         "ctx": "Enhanced Apple //e or higher",
-        "desc": "Map to peripheral card ROM, write only.",
-        "label": "SLOTCXROM",
+        "desc": "Map to internal CX00 ROM, write only.",
+        "label": "SETINTCX",
         "type": "soft switch"
     },
     "0xc008": {
         "brief": "main stack and zero page",
         "ctx": "Enhanced Apple //e or higher",
         "desc": "Main stack and zero page, write only.",
-        "label": "ALTZP",
+        "label": "SETSTDZP",
         "note": "Apple //e Reference Manual has inconsistent negative address",
         "type": "soft switch"
     },
@@ -760,7 +897,7 @@
         "brief": "aux stack and zero page",
         "ctx": "Enhanced Apple //e or higher",
         "desc": "Auxiliary stack and zero page, write only.",
-        "label": "ALTZP",
+        "label": "SETALTZP",
         "note": "Apple //e Reference Manual has inconsistent negative address",
         "type": "soft switch"
     },
@@ -768,74 +905,75 @@
         "brief": "S3 internal ROM",
         "ctx": "Enhanced Apple //e or higher",
         "desc": "Map to internal ROM, write only.",
-        "label": "SLOTC3ROM",
+        "label": "SETINTC3",
         "type": "soft switch"
     },
     "0xc00b": {
         "brief": "S3 peripheral card ROM",
         "ctx": "Enhanced Apple //e or higher",
         "desc": "Map to peripheral card ROM, write only.",
-        "label": "SLOTC3ROM",
+        "label": "SETSLTC3",
         "type": "soft switch"
     },
     "0xc00c": {
         "brief": "40 columns",
         "ctx": "Enhanced Apple //e or higher",
         "desc": "80 column display off, write only.",
-        "label": "80COL",
+        "label": "CLR80VID",
         "type": "soft switch"
     },
     "0xc00d": {
         "brief": "80 columns",
         "ctx": "Enhanced Apple //e or higher",
         "desc": "80 column display on, write only.",
-        "label": "80COL",
+        "label": "SET80VID",
         "type": "soft switch"
     },
     "0xc00e": {
         "brief": "normal character set",
         "ctx": "Enhanced Apple //e or higher",
         "desc": "Disable alternate character set, write only.",
-        "label": "ALTCHARSET",
+        "label": "CLRALTCH",
         "type": "soft switch"
     },
     "0xc00f": {
         "brief": "alternate character set",
         "ctx": "Enhanced Apple //e or higher",
         "desc": "Enable alternate character set, write only.",
-        "label": "ALTCHARSET",
+        "label": "SETALTCH",
         "type": "soft switch"
     },
     "0xc010": {
         "desc": "Reset the keyboard strobe.",
+        "label": "KBDSTRB",
         "type": "soft switch"
     },
     "0xc013": {
         "brief": "read RAMRD",
         "ctx": "Enhanced Apple //e or higher",
         "desc": "Read the memory bank read soft switch.",
-        "label": "RAMRD",
+        "label": "RDRAMRD",
         "type": "soft switch"
     },
     "0xc014": {
         "brief": "read RAMWRT",
         "ctx": "Enhanced Apple //e or higher",
         "desc": "Read the memory bank write soft switch.",
-        "label": "RAMWRT",
+        "label": "RDRAMWRT",
         "type": "soft switch"
     },
     "0xc015": {
         "brief": "read SLOTCXROM",
         "ctx": "Enhanced Apple //e or higher",
         "desc": "Read the all-slots ROM bank selector switch.",
-        "label": "SLOTCXROM",
+        "label": "RDSLOTCX",
         "type": "soft switch"
     },
     "0xc016": {
         "brief": "read ALTZP",
         "ctx": "Enhanced Apple //e or higher",
         "desc": "Read the alternate stack and zero page soft switch.",
-        "label": "ALTZP",
+        "label": "RDALTZP",
         "note": "Apple //e Reference Manual has inconsistent negative address",
         "type": "soft switch"
     },
@@ -843,71 +981,73 @@
         "brief": "read SLOTC3ROM",
         "ctx": "Enhanced Apple //e or higher",
         "desc": "Read the slot 3 ROM bank selector switch.",
-        "label": "SLOTC3ROM",
+        "label": "RDSLOTC3",
         "type": "soft switch"
     },
     "0xc018": {
         "brief": "read 80STORE",
         "ctx": "Enhanced Apple //e or higher",
         "desc": "Read the soft switch controlling the PAGE2 soft switch function.",
-        "label": "80STORE",
+        "label": "RD80STOR",
         "type": "soft switch"
     },
     "0xc019": {
         "brief": "read VBL",
         "ctx": "Enhanced Apple //e or higher",
         "desc": "Read vertical blanking.",
-        "label": "VBL",
+        "label": "RDVBLBAR",
         "type": "soft switch"
     },
     "0xc01a": {
         "brief": "read TEXT",
         "ctx": "Enhanced Apple //e or higher",
         "desc": "Read text display soft switch.",
-        "label": "TEXT",
+        "label": "RDTEXT",
         "type": "soft switch"
     },
     "0xc01b": {
         "brief": "read MIXED",
         "ctx": "Enhanced Apple //e or higher",
         "desc": "Read mixed display soft switch.",
-        "label": "MIXED",
+        "label": "RDMIXED",
         "type": "soft switch"
     },
     "0xc01c": {
         "brief": "read PAGE2",
         "ctx": "Enhanced Apple //e or higher",
         "desc": "Read page 2 display soft switch.",
-        "label": "PAGE2",
+        "label": "RDPAGE2",
         "type": "soft switch"
     },
     "0xc01d": {
         "brief": "read HIRES",
         "ctx": "Enhanced Apple //e or higher",
         "desc": "Read high resolution display soft switch.",
-        "label": "HIRES",
+        "label": "RDHIRES",
         "type": "soft switch"
     },
     "0xc01e": {
         "brief": "read ALTCHARSET",
         "ctx": "Enhanced Apple //e or higher",
         "desc": "Read alternate character set soft switch.",
-        "label": "ALTCHARSET",
+        "label": "RDALTCH",
         "type": "soft switch"
     },
     "0xc01f": {
         "brief": "read 80COL",
         "ctx": "Enhanced Apple //e or higher",
         "desc": "Read 80 column display soft switch.",
-        "label": "80COL",
+        "label": "RD80VID",
         "type": "soft switch"
     },
     "0xc020": {
         "desc": "Ping the cassette recording.",
+        "label": "TAPEOUT",
         "type": "soft switch"
     },
     "0xc030": {
         "desc": "Click the speaker.",
+        "label": "SPKR",
         "type": "soft switch"
     },
     "0xc040": {
@@ -967,79 +1107,95 @@
     "0xc058": {
         "brief": "game 0 off",
         "desc": "Set game control annunciator output 0 to high (off).",
+        "label": "AN0OFF",
         "type": "soft switch"
     },
     "0xc059": {
         "brief": "game 0 on",
         "desc": "Set game control annunciator output 0 to low (on).",
+        "label": "AN0ON",
         "type": "soft switch"
     },
     "0xc05a": {
         "brief": "game 1 off",
         "desc": "Set game control annunciator output 1 to high (off).",
+        "label": "AN1OFF",
         "type": "soft switch"
     },
     "0xc05b": {
         "brief": "game 1 on",
         "desc": "Set game control annunciator output 1 to low (on).",
+        "label": "AN1ON",
         "type": "soft switch"
     },
     "0xc05c": {
         "brief": "game 2 off",
         "desc": "Set game control annunciator output 2 to high (off).",
+        "label": "AN2OFF",
         "type": "soft switch"
     },
     "0xc05d": {
         "brief": "game 2 on",
         "desc": "Set game control annunciator output 2 to low (on).",
+        "label": "AN2ON",
         "type": "soft switch"
     },
     "0xc05e": {
         "brief": "game 3 off | double hi-res",
         "ctx": "Enhanced Apple //e or higher needed for [2]",
         "desc": "Overloaded. [1] set game control annunciator output 3 to high (off) [2] switch to double resolution graphics",
-        "label": "DHR",
+        "label": "DHGR",
         "type": "soft switch"
     },
     "0xc05f": {
         "brief": "game 3 on",
         "desc": "Set game control annunciator output 3 to low (on).",
+        "label": "AN3ON",
         "type": "soft switch"
     },
     "0xc060": {
         "desc": "Casette In.",
+        "label": "TAPEIN",
         "type": "soft switch"
     },
     "0xc061": {
         "desc": "Read pushbutton on game controller 0.",
+        "label": "GAMEBTN0",
         "type": "soft switch"
     },
     "0xc062": {
         "desc": "Read pushbutton on game controller 1.",
+        "label": "GAMEBTN1",
         "type": "soft switch"
     },
     "0xc063": {
         "desc": "Read pushbutton on game controller 2.",
+        "label": "GAMEBTN2",
         "type": "soft switch"
     },
     "0xc064": {
         "desc": "Analog input 0.",
+        "label": "PADDL0",
         "type": "soft switch"
     },
     "0xc065": {
         "desc": "Analog input 1.",
+        "label": "PADDL1",
         "type": "soft switch"
     },
     "0xc066": {
         "desc": "Analog input 2.",
+        "label": "PADDL2",
         "type": "soft switch"
     },
     "0xc067": {
         "desc": "Analog input 3.",
+        "label": "PADDL3",
         "type": "soft switch"
     },
     "0xc070": {
         "desc": "Analog input reset.",
+        "label": "PTRIG",
         "type": "soft switch"
     },
     "0xc080": {
@@ -1216,11 +1372,11 @@
         "label": "DRAW1",
         "type": "ROM routine"
     },
-    "0xd39a": {
-        "brief": "Move block up.",
+    "0xd393": {
+        "brief": "Move block up with check.",
         "ctx": "Applesoft",
-        "desc": "Move LOWTR..HIGHTR to HIGHDS-HIGHTR+LOWTR..HIGHDS.  On entry LE (A,Y) = (HIGHDS).",
-        "label": "MVBLKUP2",
+        "desc": "Move LOWTR..HIGHTR to HIGHDS-HIGHTR+LOWTR..HIGHDS with check.  On entry Y*256+A = (HIGHDS).",
+        "label": "BLTU",
         "type": "ROM routine"
     },
     "0xd3a5": {
@@ -1233,7 +1389,7 @@
     "0xd412": {
         "brief": "Error handler.",
         "ctx": "Applesoft",
-        "desc": "Display error message or branch to program's error handler if ONERR active.",
+        "desc": "Display error message at offset X or branch to program's error handler if ONERR active.",
         "label": "ERROR",
         "type": "ROM routine"
     },
@@ -1297,7 +1453,7 @@
     },
     "0xd849": {
         "ctx": "Applesoft",
-        "desc": "Set DATAPTR to beginning.",
+        "desc": "Set DATPTR to beginning.",
         "label": "RESTOR",
         "type": "ROM routine"
     },
@@ -1355,16 +1511,17 @@
         "type": "ROM routine"
     },
     "0xdab7": {
-        "brief": "Copy string.",
+        "brief": "Copy string descriptor.",
         "ctx": "Applesoft",
-        "desc": "Pop descriptor at LE (A,Y) from string stack and copy it to FORPNT.  Character data is not touched",
-        "label": "COPY",
+        "desc": "Pop descriptor at Y*256+A from string stack and copy it to FORPNT.  Character data is not touched.",
+        "label": "COPYZC",
         "subctx": "string",
         "type": "ROM routine"
     },
     "0xdb3a": {
+        "brief": "Print string at Y*256+A",
         "ctx": "Applesoft",
-        "desc": "Print string at LE (A,Y)",
+        "desc": "Print characters stored at Y*256+A, and copy to string space if Y=0 or Y=2.",
         "label": "STROUT",
         "subctx": "io",
         "type": "ROM routine"
@@ -1372,7 +1529,7 @@
     "0xdb3d": {
         "brief": "Print string at address.",
         "ctx": "Applesoft",
-        "desc": "Print the string with descriptor at LE (FAC+3,FAC+4).",
+        "desc": "Print the string with descriptor at (FACMO).",
         "label": "STRPRT",
         "subctx": "io",
         "type": "ROM routine"
@@ -1455,7 +1612,7 @@
     "0xdf6a": {
         "brief": "FAC = ARG lop($16) FAC",
         "ctx": "Applesoft",
-        "desc": "Compare ARC and FAC using operator encoded at $16, result in FAC",
+        "desc": "Compare ARG and FAC using operator encoded at $16, result in FAC",
         "subctx": "FP",
         "type": "ROM routine"
     },
@@ -1492,7 +1649,7 @@
     "0xe2f2": {
         "brief": "integer to float",
         "ctx": "Applesoft",
-        "desc": "convert signed integer LE Y,A into float in FAC",
+        "desc": "convert signed integer A*256+Y into float in FAC",
         "label": "GIVAYF",
         "subctx": "FP",
         "type": "ROM routine"
@@ -1515,8 +1672,16 @@
     "0xe42a": {
         "brief": "Push string result.",
         "ctx": "Applesoft",
-        "desc": "Push DSCTMP (e.g. FRMEVL result) to string descriptor stack. The address of the stack location is saved in LE FAC+3,FAC+4.",
+        "desc": "Push DSCTMP (e.g. FRMEVL result) to string descriptor stack. The address of the stack location is saved at FACMO.",
         "label": "PUTNEW",
+        "subctx": "string",
+        "type": "ROM routine"
+    },
+    "0xe452": {
+        "brief": "Get space for string.",
+        "ctx": "Applesoft",
+        "desc": "Get space for string of length A, returns address in Y*256+X",
+        "label": "GETSPA",
         "subctx": "string",
         "type": "ROM routine"
     },
@@ -1524,7 +1689,7 @@
         "brief": "Garbage collector.",
         "ctx": "Applesoft",
         "desc": "Free unreferenced strings, pack string data.",
-        "label": "GARBAG",
+        "label": "GARBA2",
         "type": "ROM routine"
     },
     "0xe4ab": {
@@ -1545,7 +1710,7 @@
     "0xe597": {
         "brief": "Concatenate strings.",
         "ctx": "Applesoft",
-        "desc": "Concatenate string at LE (FAC+3,FAC+4) with string expression, TXTPTR expected to be at the `+` operator",
+        "desc": "Concatenate string at FACMO with string expression, TXTPTR expected to be at the `+` operator",
         "label": "CAT",
         "subctx": "parsing & string",
         "type": "ROM routine"
@@ -1553,7 +1718,7 @@
     "0xe5e2": {
         "brief": "move string",
         "ctx": "Applesoft",
-        "desc": "Move string at LE (X,Y) with length A to FRESPC",
+        "desc": "Move string at Y*256+X with length A to FRESPC",
         "label": "MOVSTR",
         "subctx": "string",
         "type": "ROM routine"
@@ -1561,7 +1726,7 @@
     "0xe5fd": {
         "brief": "Get and free string.",
         "ctx": "Applesoft",
-        "desc": "If FAC is string: set A=length, INDEX=address: if temporary pop descriptor: if address=FRETOP then FRETOP += length.",
+        "desc": "If FAC is string: return A=length, INDEX=address: if temporary pop descriptor: if address=FRETOP then FRETOP += length.",
         "label": "FRESTR",
         "subctx": "string",
         "type": "ROM routine"
@@ -1569,7 +1734,7 @@
     "0xe635": {
         "brief": "Free string descriptor.",
         "ctx": "Applesoft",
-        "desc": "Pop the descriptor at LE (A,Y) if it points to expected string stack location.",
+        "desc": "Pop the descriptor at Y*256+A if it points to expected string stack location.",
         "label": "FRETMS",
         "subctx": "string",
         "type": "ROM routine"
@@ -1578,7 +1743,7 @@
         "brief": "Get string for number.",
         "ctx": "Applesoft",
         "desc": "Call FRESTR, set VALTYP to number, put length in Y.  Used by functions of form sexpr->number.  The string is available at INDEX until overwritten.",
-        "label": "GETSTR",
+        "label": "LEN1",
         "subctx": "string",
         "type": "ROM routine"
     },
@@ -1606,10 +1771,18 @@
         "subctx": "FP & parsing",
         "type": "ROM routine"
     },
+    "0xe74c": {
+        "brief": "check comma, parse byte",
+        "ctx": "Applesoft",
+        "desc": "check for comma and then parse byte value into X",
+        "label": "COMBYT",
+        "subctx": "FP & parsing",
+        "type": "ROM routine"
+    },
     "0xe752": {
         "brief": "FAC to LINNUM",
         "ctx": "Applesoft",
-        "desc": "Convert FAC to integer and store in LINNUM and LE Y,A",
+        "desc": "Convert FAC to integer and store at LINNUM. Also available as A*256+Y.",
         "label": "GETADR",
         "subctx": "FP",
         "type": "ROM routine"
@@ -1624,7 +1797,7 @@
     "0xe7aa": {
         "brief": "FAC = ARG - FAC",
         "ctx": "Applesoft",
-        "desc": "FAC = ARG - FAC, must follow JSR MOVFM",
+        "desc": "FAC = ARG - FAC",
         "label": "FSUBT",
         "subctx": "FP",
         "type": "ROM routine"
@@ -1632,7 +1805,7 @@
     "0xe7c1": {
         "brief": "FAC = ARG + FAC",
         "ctx": "Applesoft",
-        "desc": "FAC = ARG + FAC, must follow JSR MOVFM",
+        "desc": "FAC = ARG + FAC",
         "label": "FADDT",
         "subctx": "FP",
         "type": "ROM routine"
@@ -1645,30 +1818,35 @@
     "0xe913": {
         "ctx": "Applesoft",
         "desc": "FP constant, 1",
+        "label": "FONE",
         "subctx": "FP",
         "type": "float"
     },
     "0xe92d": {
         "ctx": "Applesoft",
         "desc": "FP constant, sqrt(.5)",
+        "label": "SQRHLF",
         "subctx": "FP",
         "type": "float"
     },
     "0xe932": {
         "ctx": "Applesoft",
         "desc": "FP constant, sqrt(2)",
+        "label": "SQRTWO",
         "subctx": "FP",
         "type": "float"
     },
     "0xe937": {
         "ctx": "Applesoft",
         "desc": "FP constant, -1/2",
+        "label": "NEGHLF",
         "subctx": "FP",
         "type": "float"
     },
     "0xe93c": {
         "ctx": "Applesoft",
         "desc": "FP constant, ln(2)",
+        "label": "LOG2",
         "subctx": "FP",
         "type": "float"
     },
@@ -1683,7 +1861,7 @@
     "0xe982": {
         "brief": "FAC = ARG * FAC",
         "ctx": "Applesoft",
-        "desc": "FAC = ARG * FAC, must follow JSR MOVFM",
+        "desc": "FAC = ARG * FAC",
         "label": "FMULTT",
         "subctx": "FP",
         "type": "ROM routine"
@@ -1691,7 +1869,7 @@
     "0xe9e3": {
         "brief": "unpack float",
         "ctx": "Applesoft",
-        "desc": "unpack float at LE (A,Y) and put in ARG",
+        "desc": "unpack float at Y*256+A and put in ARG",
         "label": "CONUPK",
         "subctx": "FP",
         "type": "ROM routine"
@@ -1699,13 +1877,14 @@
     "0xea50": {
         "ctx": "Applesoft",
         "desc": "FP constant, 10",
+        "label": "TENZC",
         "subctx": "FP",
         "type": "float"
     },
     "0xea69": {
         "brief": "FAC = ARG / FAC",
         "ctx": "Applesoft",
-        "desc": "FAC = ARG / FAC, must follow JSR MOVFM, must test for div by 0",
+        "desc": "FAC = ARG / FAC, Z=1 triggers divide by zero error",
         "label": "FDIVT",
         "subctx": "FP",
         "type": "ROM routine"
@@ -1713,7 +1892,7 @@
     "0xeaf9": {
         "brief": "unpack float",
         "ctx": "Applesoft",
-        "desc": "unpack float at LE (A,Y) and put in FAC",
+        "desc": "unpack float at Y*256+A and put in FAC",
         "label": "MOVFM",
         "subctx": "FP",
         "type": "ROM routine"
@@ -1721,7 +1900,7 @@
     "0xeb2b": {
         "brief": "pack rounded",
         "ctx": "Applesoft",
-        "desc": "pack rounded FAC and store at LE (X,Y)",
+        "desc": "pack rounded FAC and store at Y*256+X",
         "label": "MOVMF",
         "subctx": "FP",
         "type": "ROM routine"
@@ -1729,8 +1908,8 @@
     "0xeb2e": {
         "brief": "pack float",
         "ctx": "Applesoft",
-        "desc": "pack FAC and store at LE (X,Y)",
-        "label": "MOVMF1",
+        "desc": "pack FAC and store at Y*256+X",
+        "label": "movmf1",
         "subctx": "FP",
         "type": "ROM routine"
     },
@@ -1784,7 +1963,7 @@
     "0xebb2": {
         "brief": "float comparison",
         "ctx": "Applesoft",
-        "desc": "compare float at LE (A,Y) with FAC, A=-1, 0, 1 if <FAC, =FAC, >FAC",
+        "desc": "compare float at Y*256+A with FAC, A=-1, 0, 1 if <FAC, =FAC, >FAC",
         "label": "FCOMP",
         "subctx": "FP",
         "type": "ROM routine"
@@ -1806,9 +1985,9 @@
         "type": "ROM routine"
     },
     "0xed24": {
-        "brief": "Print unsigned integer.",
+        "brief": "Print A*256+X.",
         "ctx": "Applesoft",
-        "desc": "Print the unsigned integer in LE X,A.",
+        "desc": "Print the value of A*256+X.",
         "label": "LINPRT",
         "subctx": "io",
         "type": "ROM routine"
@@ -1817,7 +1996,7 @@
         "brief": "Print FAC.",
         "ctx": "Applesoft",
         "desc": "Print the number in FAC destructively.",
-        "label": "FACPRT",
+        "label": "facprt",
         "subctx": "io",
         "type": "ROM routine"
     },
@@ -1832,6 +2011,7 @@
     "0xee64": {
         "ctx": "Applesoft",
         "desc": "FP constant, 1/2",
+        "label": "FHALF",
         "subctx": "FP",
         "type": "float"
     },
@@ -1859,6 +2039,7 @@
     "0xeedb": {
         "ctx": "Applesoft",
         "desc": "FP constant, log_2(e)",
+        "label": "LOGEB2",
         "subctx": "FP",
         "type": "float"
     },
@@ -1901,18 +2082,21 @@
     "0xf066": {
         "ctx": "Applesoft",
         "desc": "FP constant, pi/2",
+        "label": "PI2",
         "subctx": "FP",
         "type": "float"
     },
     "0xf06b": {
         "ctx": "Applesoft",
         "desc": "FP constant, 2*pi",
+        "label": "TWOPI",
         "subctx": "FP",
         "type": "float"
     },
     "0xf070": {
         "ctx": "Applesoft",
         "desc": "FP constant, 1/4",
+        "label": "FR4",
         "subctx": "FP",
         "type": "float"
     },
@@ -1934,7 +2118,7 @@
         "brief": "Execute ONERR handler.",
         "ctx": "Applesoft",
         "desc": "With the error code in X, execute the program's error handler.",
-        "label": "ERRHNDLR",
+        "label": "ERRHND",
         "type": "ROM routine"
     },
     "0xf318": {
@@ -1948,6 +2132,7 @@
         "brief": "Stack repair.",
         "ctx": "Applesoft",
         "desc": "Restore stack to its state prior to executing a statement that caused an error.",
+        "label": "reprstk",
         "type": "ROM routine"
     },
     "0xf3d8": {
@@ -1964,12 +2149,6 @@
         "subctx": "hi-res",
         "type": "ROM routine"
     },
-    "0xf3e4": {
-        "ctx": "Applesoft",
-        "desc": "reveal high-res page 1.",
-        "subctx": "hi-res",
-        "type": "ROM routine"
-    },
     "0xf3f2": {
         "brief": "clear high-res to black",
         "ctx": "Applesoft",
@@ -1979,17 +2158,17 @@
         "type": "ROM routine"
     },
     "0xf3f4": {
-        "brief": "clear high-res to last color",
+        "brief": "clear high-res to pattern",
         "ctx": "Applesoft",
-        "desc": "Clear current high resolution screen to most recent `HPLOT` color.",
-        "label": "BKGND",
+        "desc": "Clear current high resolution screen to pixel pattern in A.",
+        "label": "hpattern",
         "subctx": "hi-res",
         "type": "ROM routine"
     },
     "0xf411": {
         "brief": "position hi-res cursor",
         "ctx": "Applesoft",
-        "desc": "position cursor at LE X,Y horizontal, A vertical, on page indicated by $E6",
+        "desc": "position cursor at (h,v) = (Y*256+X,A), on page indicated by $E6",
         "label": "HPOSN",
         "subctx": "hi-res",
         "type": "ROM routine"
@@ -2011,7 +2190,7 @@
     "0xf457": {
         "brief": "plot hi-res point",
         "ctx": "Applesoft",
-        "desc": "plot point at LE X,Y horizontal, A vertical. ",
+        "desc": "plot point at (h,v) = (Y*256+X,A). ",
         "label": "HPLOT",
         "subctx": "hi-res",
         "type": "ROM routine"
@@ -2086,8 +2265,8 @@
     "0xf53a": {
         "brief": "draw line to point",
         "ctx": "Applesoft",
-        "desc": "draw line from last point to current point at LE A,X horizontal, Y vertical. ",
-        "label": "HLIN",
+        "desc": "draw line from last point to current point at (h,v) = (X*256+A,Y). ",
+        "label": "HGLIN",
         "subctx": "hi-res",
         "type": "ROM routine"
     },
@@ -2101,7 +2280,7 @@
     "0xf601": {
         "brief": "draw shape",
         "ctx": "Applesoft",
-        "desc": "draw shape pointed to by LE X,Y with rotation A",
+        "desc": "draw shape at address Y*256+X with rotation A",
         "label": "DRAW",
         "subctx": "hi-res",
         "type": "ROM routine"
@@ -2109,21 +2288,22 @@
     "0xf65d": {
         "brief": "EOR the shape",
         "ctx": "Applesoft",
-        "desc": "EOR shape pointed to by LE X,Y with rotation A",
+        "desc": "EOR shape at address Y*256+X with rotation A",
         "label": "XDRAW",
         "subctx": "hi-res",
         "type": "ROM routine"
     },
     "0xf68d": {
-        "brief": "convert -float to integer",
+        "brief": "convert float to integer",
         "ctx": "Integer BASIC",
         "desc": "Integer BASIC convert negative 32 bit float to 16 bit integer.",
         "label": "FIX1",
         "type": "ROM routine"
     },
     "0xf6b9": {
+        "brief": "parse hi-res coords",
         "ctx": "Applesoft",
-        "desc": "get hi-res plot coords",
+        "desc": "get hi-res plot coords from TXTPTR into Y*256+X,A",
         "label": "HFNS",
         "subctx": "parsing",
         "type": "ROM routine"
@@ -2153,44 +2333,44 @@
         "type": "ROM routine"
     },
     "0xf800": {
-        "brief": "plot lores pixel",
-        "desc": "Plot a pixel on low resolution graphics screen.",
+        "brief": "plot lo-res pixel",
+        "desc": "Plot a pixel on low resolution graphics screen at (h,v)=(Y,A).",
         "label": "PLOT",
         "type": "ROM routine"
     },
     "0xf819": {
-        "brief": "lores horizontal line",
-        "desc": "Plot a horizontal line on low resolution graphics screen.",
+        "brief": "lo-res horizontal line",
+        "desc": "Plot a horizontal line on low resolution graphics screen from Y to H2 at A.",
         "label": "HLINE",
         "type": "ROM routine"
     },
     "0xf828": {
-        "brief": "lores vertical line",
-        "desc": "Plot a vertical line on low resolution graphics screen.",
+        "brief": "lo-res vertical line",
+        "desc": "Plot a vertical line on low resolution graphics screen from A to V2 at Y.",
         "label": "VLINE",
         "type": "ROM routine"
     },
     "0xf832": {
-        "brief": "clear full screen of low-res",
+        "brief": "clear full screen of lo-res",
         "desc": "Clear full screen of low resolution graphics.",
         "label": "CLRSCR",
         "type": "ROM routine"
     },
     "0xf836": {
-        "brief": "clear upper 40 lines of low-res",
+        "brief": "clear upper 40 lines of lo-res",
         "desc": "Clear upper 40 lines of low resolution graphics.",
         "label": "CLRTOP",
         "type": "ROM routine"
     },
     "0xf864": {
-        "brief": "set lores color",
+        "brief": "set lo-res color",
         "desc": "Set color in A on low resolution graphics screen.",
         "label": "SETCOL",
         "type": "ROM routine"
     },
     "0xf871": {
-        "brief": "get lores pixel color",
-        "desc": "Get the color of the lores pixel at x=Y and y=A, put in A.",
+        "brief": "get lo-res pixel color",
+        "desc": "Get the color of the lores pixel at (h,v)=(Y,A), put in A.",
         "label": "SCRN",
         "type": "ROM routine"
     },
@@ -2212,14 +2392,17 @@
     },
     "0xfa62": {
         "desc": "Pseudo reset.",
+        "label": "RESET",
         "type": "ROM routine"
     },
     "0xfaa6": {
         "desc": "Boot.",
+        "label": "PWRUP",
         "type": "ROM routine"
     },
     "0xfad7": {
         "desc": "Display all registers.",
+        "label": "REGDSP",
         "type": "ROM routine"
     },
     "0xfb1e": {
@@ -2239,6 +2422,7 @@
     },
     "0xfb60": {
         "desc": "Clear screen and display machine type.",
+        "label": "APPLEII",
         "type": "ROM routine"
     },
     "0xfbb3": {
@@ -2254,14 +2438,17 @@
     },
     "0xfbf4": {
         "desc": "Move cursor right.",
+        "label": "ADVANCE",
         "type": "ROM routine"
     },
     "0xfc10": {
         "desc": "Move cursor left.",
+        "label": "BACKSPC",
         "type": "ROM routine"
     },
     "0xfc1a": {
         "desc": "Move cursor up.",
+        "label": "CURSORUP",
         "type": "ROM routine"
     },
     "0xfc22": {
@@ -2273,6 +2460,7 @@
     "0xfc42": {
         "brief": "clear below cursor",
         "desc": "Clear text between cursor and bottom margin.",
+        "label": "CLREOP",
         "type": "ROM routine"
     },
     "0xfc58": {
@@ -2283,15 +2471,18 @@
     },
     "0xfc66": {
         "desc": "Issue a line feed.",
+        "label": "LINEFEED",
         "type": "ROM routine"
     },
     "0xfc70": {
         "desc": "Scroll text up one line.",
+        "label": "SCROLL",
         "type": "ROM routine"
     },
     "0xfc9c": {
         "brief": "clear right of cursor",
         "desc": "Clear text between cursor and right margin",
+        "label": "CLREOL",
         "type": "ROM routine"
     },
     "0xfca8": {
@@ -2319,6 +2510,7 @@
     },
     "0xfd5a": {
         "desc": "Wait for `Return` keypress.",
+        "label": "NOTCR3",
         "type": "ROM routine"
     },
     "0xfd6a": {
@@ -2330,6 +2522,7 @@
     "0xfd6f": {
         "brief": "Get a line without prompt.",
         "desc": "Get text terminated by CR while handling escape sequences.  Result in page 2.",
+        "label": "GETLN1",
         "type": "ROM routine"
     },
     "0xfdda": {
@@ -2351,12 +2544,14 @@
     },
     "0xfe2c": {
         "brief": "memory move",
-        "desc": "Memory move source (60)-(62) to destination (66).",
+        "desc": "Memory move source (60)..=(62) to destination (66).",
         "label": "MOVE",
         "type": "ROM routine"
     },
     "0xfe61": {
-        "desc": "Disassembler.",
+        "brief": "Disassembler.",
+        "desc": "Disassemble 20 lines.",
+        "label": "DISASM",
         "type": "ROM routine"
     },
     "0xfe89": {
@@ -2373,18 +2568,19 @@
     },
     "0xfecd": {
         "brief": "Write to tape.",
-        "desc": "Write block (60)-(62) to tape, including header.",
+        "desc": "Write block (60)..=(62) to tape, including header.",
         "label": "WRITE",
         "type": "ROM routine"
     },
     "0xfefd": {
         "brief": "Read from tape.",
-        "desc": "Read block (60)-(62) from tape.",
+        "desc": "Read block (60)..=(62) from tape.",
         "label": "READ",
         "type": "ROM routine"
     },
     "0xff2d": {
         "desc": "Ring bell and print `ERR`.",
+        "label": "BELERR",
         "type": "ROM routine"
     },
     "0xff3a": {
@@ -2405,6 +2601,7 @@
     "0xff70": {
         "brief": "Scan input buffer.",
         "desc": "Monitor routine to process contents of input buffer, cf. Lam's method.",
+        "label": "SCANIDX",
         "type": "ROM routine"
     }
 }
