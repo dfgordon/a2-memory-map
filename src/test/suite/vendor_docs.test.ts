@@ -5,11 +5,10 @@ async function testMulti(actual: string | undefined, expected: string | undefine
     assert.deepStrictEqual(actual, expected);
 }
 
-describe("get_all_vendor_docs", async function () {
+describe("docstrings", async function () {
 
-    it("FNDLIN", async function () {
         let expected = 
-            "FNDLIN SEARCHES THE PROGRAM TEXT FOR THE LINE\n\
+"FNDLIN SEARCHES THE PROGRAM TEXT FOR THE LINE\n\
 WHOSE NUMBER IS PASSED IN \"LINNUM\".\n\
 THERE ARE TWO POSSIBLE RETURNS:\n\
 \n\
@@ -20,18 +19,44 @@ THERE ARE TWO POSSIBLE RETURNS:\n\
       2) CARRY NOT SET.\n\
          LINE NOT FOUND. [LOWTR] POINTS TO THE LINE IN THE\n\
          PROGRAM GREATER THAN THE ONE SOUGHT AFTER.";
-        const addr = "0xd61a";
-        let vendor_docs = index.get_all_vendor_docs();
-        if (!vendor_docs) {
-            assert.fail("building the map failed");
-        }
-        let docs = vendor_docs.get(addr);
-        if (!docs) {
+
+    it("FNDLIN-one-nofilt", async function () {
+        let docstr = index.get_vendor_docstring(0xd61a);
+        if (!docstr) {
             assert.fail("address not found");
         }
-
-        await testMulti(docs.ctx, "Applesoft");
-        await testMulti(docs.vendor, "Microsoft");
-        await testMulti(docs.docstr, expected);
-    });
+        await testMulti(docstr, expected);
+    })
+    it("FNDLIN-one-filt1", async function () {
+        let docstr = index.get_vendor_docstring(0xd61a,"Applesoft");
+        if (!docstr) {
+            assert.fail("address not found");
+        }
+        await testMulti(docstr, expected);
+    })
+    it("FNDLIN-one-filt2", async function () {
+        let docstr = index.get_vendor_docstring(0xd61a,"Applesoft","Microsoft");
+        if (!docstr) {
+            assert.fail("address not found");
+        }
+        await testMulti(docstr, expected);
+    })
+    it("FNDLIN-one-ctx", async function () {
+        let docstr = index.get_vendor_docstring(0xd61a,"Integer","Microsoft");
+        if (docstr) {
+            assert.fail("context restriction failed");
+        }
+    })
+    it("FNDLIN-one-vend", async function () {
+        let docstr = index.get_vendor_docstring(0xd61a,"Applesoft","IBM");
+        if (docstr) {
+            assert.fail("vendor restriction failed");
+        }
+    })
+    it("FNDLIN-get-vend", async function () {
+        await testMulti(index.get_vendor_name(0xd61a),"Microsoft")
+    })
+    it("FNDLIN-get-ctx", async function () {
+        await testMulti(index.get_vendor_ctx(0xd61a),"Applesoft")
+    })
 });

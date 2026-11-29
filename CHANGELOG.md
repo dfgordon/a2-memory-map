@@ -5,13 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html) is adhered to starting with v1.0.4.
 
-## [Unreleased]
+## [1.1.0] - 2026-11-29
 
 ### Fixes
 
 * Update development dependencies
 * Update entries: COUT,RDKEY,GETLN
+* Unambiguous notation for 16 bit words
 * Provide JSON schema for the map
+* TypeScript type safety fixes
 
 ### New Features
 

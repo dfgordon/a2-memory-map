@@ -1,4 +1,7 @@
-use serde_json;
+//! This build script is used to parse the JSON files in src
+//! and emit native code to replace them. This has the advantage
+//! of eliminating runtime dependencies and parsing overhead.
+
 use quote::quote;
 use std::{fs, str::FromStr};
 
@@ -24,12 +27,11 @@ fn join_ary(key: &str,val: &serde_json::Value) -> String {
     match &val[key] {
         serde_json::Value::Array(ary) => {
             let mut ans = String::new();
-            let count = ary.iter().count();
-            for i in 0..count {
-                match ary[i].as_str() {
+            for (i,line) in ary.iter().enumerate() {
+                match line.as_str() {
                     Some(line) => {
                         ans += line;
-                        if i + 1 < count {
+                        if i + 1 < ary.len() {
                             ans += "\n";
                         }
                     },
@@ -93,7 +95,7 @@ fn parse_and_gen_address_info() -> String {
         }
     }
     let generated = quote! {
-        pub fn load_map() -> std::collections::HashMap<u16,crate::AddressInfo> {
+        fn load_map() -> std::collections::HashMap<u16,crate::AddressInfo> {
             let mut m = std::collections::HashMap::new();
             #(#inserts)*
             m
@@ -120,7 +122,7 @@ fn parse_and_gen_vendor_docs() -> String {
                 None => quote! { None },
             };
             inserts.push(quote! {
-                m.insert(#addr, crate::VendorDocs {
+                m.insert(#addr, crate::VendorInfo {
                     ctx: #ctx_tok,
                     docstr: #docstr.to_string(),
                     vendor: #vendor.to_string()
@@ -129,7 +131,7 @@ fn parse_and_gen_vendor_docs() -> String {
         }
     }
     let generated = quote! {
-        pub fn load_vendors() -> std::collections::HashMap<u16,crate::VendorDocs> {
+        fn load_vendors() -> std::collections::HashMap<u16,crate::VendorInfo> {
             let mut m = std::collections::HashMap::new();
             #(#inserts)*
             m

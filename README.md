@@ -32,7 +32,7 @@ To get a single record use
 get_one(addr: number): AddressInfo | undefined
 ```
 
-The argument `addr` can range from -32767 to 65535.  As an example `get_one(0xfded)` will give
+The argument `addr` can range from -32767 to 65535 (out of range is coerced).  As an example `get_one(0xfded)` will give
 
 ```js
 {
@@ -62,3 +62,27 @@ get_one_and_split(addr: number): Array<AddressInfo> | undefined
 ```
 
 If there is no splitting of the `ctx` field, no other fields will be split.  It is not required to use this function.  If `get_one` is used instead, downstream will receive the logic expressions, which can be parsed in any manner desired.
+
+## Docstrings from Vendor Sources
+
+Some addresses correspond to entry points where an authentic vendor docstring is available.  You can retrieve this docstring using:
+
+```ts
+get_vendor_docstring(
+    addr: number,
+    ctx?: string,
+    vendor?: string
+): string | undefined
+```
+
+The argument `addr` can range from -32767 to 65535 (out of range is coerced).
+The search is filtered to return only the supplied context and vendor. If the context or vendor are omitted, or set to `undefined`, the filter is removed.
+
+You can retrieve the actual context and vendor name using
+
+```ts
+get_vendor_ctx(addr: number): string | undefined
+```
+```ts
+get_vendor_name(addr: number): string | undefined
+```

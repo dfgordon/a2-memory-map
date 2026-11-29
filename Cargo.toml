@@ -6,7 +6,7 @@ keywords = ["retro", "apple"]
 categories = []
 repository = "https://github.com/dfgordon/a2-memory-map"
 readme = "README-crate.md"
-edition = "2021"
+edition = "2024"
 rust-version = "1.85"
 build = "build.rs"
 license = "MIT"
@@ -15,5 +15,5 @@ license = "MIT"
 path = "bindings/rust/lib.rs"
 
 [build-dependencies]
-serde_json = "1.0.116"
-quote = "1"
+serde_json = "1.0"
+quote = "1.0"

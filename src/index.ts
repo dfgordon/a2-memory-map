@@ -1,6 +1,8 @@
 import memmap from "./map.json"
 import vendors from "./vendors.json"
 
+type HexKey = `0x${string}`;
+
 export interface AddressInfo {
     brief: string | undefined,
     ctx: string | undefined,
@@ -11,11 +13,45 @@ export interface AddressInfo {
     type: string
 }
 
-export interface VendorDocs {
+interface VendorEntry {
     ctx: string | undefined,
-    docstr: string,
+    docstr: string[],
     vendor: string
 }
+
+function formatHex16(addr: number): HexKey {
+  // AI states that masking with 0xffff cleanly wraps negative numbers and truncates >16-bit values
+  const u16 = addr & 0xffff;
+  return `0x${u16.toString(16).padStart(4, '0')}`;
+}
+
+/**
+ * Converts a raw JSON object with hex keys into a normalized Map, ignoring $schema.
+ * This takes care of case sensitivity and gives us type checking.
+ */
+function createHexMap<T extends object>(rawJson: unknown): Map<HexKey, T> {
+  const map = new Map<HexKey, T>();
+
+  if (!rawJson || typeof rawJson !== 'object') {
+    return map;
+  }
+
+  for (const [key, value] of Object.entries(rawJson)) {
+    if (key === '$schema') {
+      continue;
+    }
+
+    const numericAddr = Number.parseInt(key, 16);
+    if (!Number.isNaN(numericAddr) && value && typeof value === 'object') {
+      map.set(formatHex16(numericAddr), value as T);
+    }
+  }
+
+  return map;
+}
+
+const infoMap = createHexMap<AddressInfo>(memmap);
+const vendorMap = createHexMap<VendorEntry>(vendors);
 
 function get_contextual_str(str: string, count: number): string {
     const contexts = str.split('|');
@@ -46,25 +82,11 @@ function get_contextual_info(info: AddressInfo, count: number): AddressInfo {
 }
 
 /**
- * Gather the database into a map, logic strings are unprocessed.
- * @returns Map from address strings to AddressInfo objects.
+ * Get the whole map of AddressInfo objects.
+ * @returns shallow copy of the internal map.
  */
 export function get_all(): Map<string, AddressInfo> {
-    let m = new Map<string, AddressInfo>();
-    for (const [key, obj] of Object.entries(memmap)) {
-        if (obj instanceof Object) {
-            m.set(key, {
-                brief: 'brief' in obj ? obj.brief : undefined,
-                ctx: 'ctx' in obj ? obj.ctx : undefined,
-                desc: obj.desc,
-                label: 'label' in obj ? obj.label : undefined,
-                note: 'note' in obj ? obj.note : undefined,
-                subctx: 'subctx' in obj ? obj.subctx : undefined,
-                type: obj.type
-            });
-        }
-    }
-    return m;
+    return new Map<string,AddressInfo>(infoMap);
 }
 
 /**
@@ -73,9 +95,7 @@ export function get_all(): Map<string, AddressInfo> {
  * @returns AddressInfo object or undefined. Fields may contain logic operators.
  */
 export function get_one(addr: number): AddressInfo | undefined {
-    let pos_addr = addr < 0 ? addr + 2 ** 16 : addr;
-    const hex = '0x' + pos_addr.toString(16).padStart(4, '0');
-    return Object(memmap)[hex];
+    return infoMap.get(formatHex16(addr));
 }
 
 /**
@@ -101,16 +121,53 @@ export function get_one_and_split(addr: number): Array<AddressInfo> | undefined 
     return undefined
 }
 
-export function get_all_vendor_docs(): Map<string, VendorDocs> {
-    let m = new Map<string, VendorDocs>();
-    for (const [key, obj] of Object.entries(vendors)) {
-        if (obj instanceof Object) {
-            m.set(key, {
-                ctx: 'ctx' in obj ? obj.ctx : undefined,
-                docstr: obj.docstr.join('\n'),
-                vendor: obj.vendor,
-            });
-        }
+/**
+ * Get vendor's docstring from the map of entry points
+ * @param addr address of the entry point
+ * @param ctx optionally restrict the results to a given context
+ * @param vendor optionally restrict the results to a specific vendor
+ * @returns docstring
+ */
+export function get_vendor_docstring(
+    addr: number,
+    ctx?: string,
+    vendor?: string
+): string | undefined {
+    const obj = vendorMap.get(formatHex16(addr));
+    if (!obj) {
+        return undefined;
     }
-    return m;
+    if (ctx !== undefined && obj.ctx !== ctx) {
+        return undefined;
+    }
+    if (vendor !== undefined && obj.vendor !== vendor) {
+        return undefined;
+    }
+    return obj.docstr.join('\n');
+}
+
+/**
+ * Get the name of the vendor providing a docstring for the given address
+ * @param addr address of the entry point
+ * @returns name of vendor providing this docstring
+ */
+export function get_vendor_name(addr: number): string | undefined {
+    const obj = vendorMap.get(formatHex16(addr));
+    if (!obj) {
+        return undefined;
+    }
+    return obj.vendor;
+}
+
+/**
+ * Get context of a docstring for the given address
+ * @param addr address of the entry point
+ * @returns context of this docstring
+ */
+export function get_vendor_ctx(addr: number): string | undefined {
+    const obj = vendorMap.get(formatHex16(addr));
+    if (!obj) {
+        return undefined;
+    }
+    return obj.ctx;
 }

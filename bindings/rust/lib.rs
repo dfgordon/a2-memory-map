@@ -19,7 +19,7 @@ pub struct AddressInfo {
 }
 
 #[derive(Clone)]
-pub struct VendorDocs {
+struct VendorInfo {
     pub ctx: Option<String>,
     pub docstr: String,
     pub vendor: String
@@ -28,15 +28,24 @@ pub struct VendorDocs {
 /// All interactions are through this object
 pub struct MemoryMap {
     memmap: HashMap<u16,AddressInfo>,
-    vendors: HashMap<u16,VendorDocs>
+    vendors: HashMap<u16,VendorInfo>
+}
+
+fn normalize_addr(addr: i64) -> Option<u16> {
+    let pos_addr = match addr < 0 { true => addr + 1 + u16::MAX as i64, false => addr };
+    match u16::try_from(pos_addr) {
+        Ok(ans) => Some(ans),
+        _ => None
+    }
 }
 
 fn get_contextual_str(str: &String, count: usize) -> String {
     let contexts: Vec<_> = str.split('|').collect();
     if count < contexts.len() {
-        return contexts[count].trim().to_string();
+        contexts[count].trim().to_string()
+    } else {
+        str.to_string()
     }
-    return str.to_string();
 }
 fn get_contextual_str_maybe(maybe_str: &Option<String>, count: usize) -> Option<String> {
     if let Some(str) = maybe_str {
@@ -45,7 +54,7 @@ fn get_contextual_str_maybe(maybe_str: &Option<String>, count: usize) -> Option<
             return Some(contexts[count].trim().to_string());
         }
     }
-    return None;
+    None
 }
 fn get_contextual_info(info: &AddressInfo, count: usize) -> AddressInfo {
     AddressInfo {
@@ -68,21 +77,15 @@ impl MemoryMap {
     }
     /// Borrow the underlying address information HashMap
     pub fn get_all(&self) -> &HashMap<u16,AddressInfo> {
-        return &self.memmap;
-    }
-    /// Borrow the underlying vendor documentation HashMap
-    pub fn get_all_vendors(&self) -> &HashMap<u16,VendorDocs> {
-        return &self.vendors;
+        &self.memmap
     }
     /// Get data for one address.
     /// @param addr address in the range -32767 to 65535
     pub fn get_one(&self,addr: i64) -> Option<AddressInfo> {
-        let pos_addr = match addr < 0 { true => addr + 1 + u16::MAX as i64, false => addr };
-        if pos_addr >=0 && pos_addr < u16::MAX as i64 {
-            self.memmap.get(&(pos_addr as u16)).cloned()
-        } else {
-            None
-        }
+        let Some(addr16) = normalize_addr(addr) else {
+            return None;
+        };
+        self.memmap.get(&(addr16)).cloned()
     }
     /// Get data for one address and split by context
     /// @param addr Array of AddressInfo objects, one for each context, or undefined
@@ -106,13 +109,58 @@ impl MemoryMap {
         }
         None
     }
-    pub fn get_vendor_docstr(&self,addr: i64) -> Option<VendorDocs> {
-        let pos_addr = match addr < 0 { true => addr + 1 + u16::MAX as i64, false => addr };
-        if pos_addr >=0 && pos_addr < u16::MAX as i64 {
-            self.vendors.get(&(pos_addr as u16)).cloned()
-        } else {
-            None
+    /// Get the vendor docstring, if available, that applies to the given `addr`.
+    /// If optional arguments are `Some` they are used to restrict the results.
+    pub fn get_vendor_docstring(&self,addr: i64,ctx: Option<&str>,vendor: Option<&str>) -> Option<String> {
+        let Some(addr16) = normalize_addr(addr) else {
+            return None;
+        };
+        let Some(rec) = self.vendors.get(&addr16) else {
+            return None;
+        };
+        if let Some(requested_ctx) = ctx {
+            if let Some(actual_ctx) = &rec.ctx {
+                if requested_ctx != actual_ctx {
+                    return None;
+                }
+            }
         }
+        if let Some(requested_vendor) = vendor {
+            if rec.vendor != requested_vendor {
+                return None;
+            }
+        }
+        Some(rec.docstr.clone()) // the list of strings has already been joined during the build stage
+    }
+    /// Get the name of the vendor that provides the docstr, if it exists
+    pub fn get_vendor_name(&self,addr: i64) -> Option<String> {
+        let Some(addr16) = normalize_addr(addr) else {
+            return None;
+        };
+        let Some(rec) = self.vendors.get(&addr16) else {
+            return None;
+        };
+        Some(rec.vendor.to_owned())
+    }
+    /// Get the context of this docstr, if it exists.
+    /// N.b. the context may not exist even if the docstring does.
+    pub fn get_vendor_ctx(&self,addr: i64) -> Option<String> {
+        let Some(addr16) = normalize_addr(addr) else {
+            return None;
+        };
+        let Some(rec) = self.vendors.get(&addr16) else {
+            return None;
+        };
+        let Some(ctx) = &rec.ctx else {
+            return None;
+        };
+        Some(ctx.to_owned())
+    }
+}
+
+impl Default for MemoryMap {
+    fn default() -> Self {
+        Self::new()
     }
 }
 
@@ -205,12 +253,26 @@ THERE ARE TWO POSSIBLE RETURNS:
          LINE NOT FOUND. [LOWTR] POINTS TO THE LINE IN THE
          PROGRAM GREATER THAN THE ONE SOUGHT AFTER."#;
     let addr = 0xd61a;
-    match mem_map.get_vendor_docstr(addr) {
-        Some(docs) => {
-            assert_eq!(docs.ctx,Some("Applesoft".to_string()));
-            assert_eq!(docs.vendor,"Microsoft");
-            assert_eq!(docs.docstr,expected);
-        },
+    match mem_map.get_vendor_docstring(addr,None,None) {
+        Some(docstr) => assert_eq!(docstr,expected),
         None => panic!("address not found")
     }
+    match mem_map.get_vendor_docstring(addr,Some("Applesoft"),None) {
+        Some(docstr) => assert_eq!(docstr,expected),
+        None => panic!("search failed")
+    }
+    match mem_map.get_vendor_docstring(addr,None,Some("Microsoft")) {
+        Some(docstr) => assert_eq!(docstr,expected),
+        None => panic!("search failed")
+    }
+    match mem_map.get_vendor_docstring(addr,Some("Applesoft"),Some("Microsoft")) {
+        Some(docstr) => assert_eq!(docstr,expected),
+        None => panic!("search failed")
+    }
+    match mem_map.get_vendor_docstring(addr,Some("Integer"),Some("Microsoft")) {
+        Some(_) => panic!("context restriction failed"),
+        None => ()
+    }
+    assert_eq!(mem_map.get_vendor_name(addr),Some("Microsoft".to_string()));
+    assert_eq!(mem_map.get_vendor_ctx(addr),Some("Applesoft".to_string()));
 }
