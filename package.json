@@ -4,15 +4,41 @@
     "type": "git",
     "url": "https://github.com/dfgordon/a2-memory-map.git"
   },
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Database of Apple II memory addresses",
-  "main": "build/index.js",
-  "types": "build/index.d.ts",
-  "scripts": {
-    "test-compile": "npx rimraf ./build && tsc",
-		"test": "node ./build/test/runTest.js",
-    "build": "rimraf ./build && tsc"
+  "type": "module",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./build/index.d.ts",
+        "default": "./build/index.js"
+      },
+      "require": {
+        "types": "./build/index.d.ts",
+        "default": "./build/index.cjs"
+      }
+    }
   },
+  "main": "./build/index.cjs",
+  "module": "./build/index.js",
+  "types": "./build/index.d.ts",
+  "sideEffects": false,
+  "scripts": {
+    "prepublishOnly": "npm run build",
+    "test-compile": "npx tsc -p tsconfig.test.json",
+		"test": "npm run build && npm run test-compile && node ./build-test/test/runTest.js",
+    "build-esm": "npx esbuild src/index.ts --bundle --outfile=build/index.js --format=esm --platform=neutral --target=es2022 --sourcemap --minify",
+    "build-cjs": "npx esbuild src/index.ts --bundle --outfile=build/index.cjs --format=cjs --platform=neutral --target=es2022 --sourcemap --minify",
+    "build-ts-decs": "npx tsc -p tsconfig.decs.json",
+    "build": "npx rimraf ./build && npm run build-esm && npm run build-cjs && npm run build-ts-decs"
+  },
+  "files": [
+    "LICENSE",
+    "README.md",
+    "build",
+    "src/map.json",
+    "src/vendors.json"
+  ],
   "keywords": [
     "retro",
     "apple"
@@ -26,6 +52,7 @@
   "devDependencies": {
     "@types/node": "^24.0.0",
     "@types/mocha": "^10.0.1",
+    "esbuild": "^0.28.2",
     "rimraf": "^6.1.4",
     "mocha": "^12.0.3",
     "glob": "^14.0.0",

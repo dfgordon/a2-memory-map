@@ -1,6 +1,8 @@
 Cargo.lock
 node_modules
 build
+build-test
+tsconfig.tsbuildinfo
 *.log
 target
 *.wasm

@@ -5,6 +5,21 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html) is adhered to starting with v1.0.4.
 
+## [1.2.0] - 2026-12-06
+
+### New Features
+
+* TypeScript binding new features
+    - Dual ESM/CJS build with a proper `exports` map.
+    - Fully self-contained and tree-shakeable; verified with Vite and Node.
+    - Provide camelCase aliases for public functions that use snake_case.
+
+### Fixes
+
+* TypeScript binding fixes
+    - Published package has no unwanted or missing items.
+    - Separate configurations for build, tests, and editor IntelliSense.
+
 ## [1.1.0] - 2026-11-29
 
 ### Fixes

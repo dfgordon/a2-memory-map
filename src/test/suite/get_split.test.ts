@@ -1,5 +1,5 @@
 import * as assert from 'assert';
-import * as index from '../../index';
+import * as index from '../../index.js';
 
 async function testMulti(actual: string | undefined, expected: string | undefined) {
     assert.deepStrictEqual(actual, expected);

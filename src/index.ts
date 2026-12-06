@@ -1,5 +1,5 @@
-import memmap from "./map.json"
-import vendors from "./vendors.json"
+import memmap from "./map.json" with { type: "json" };
+import vendors from "./vendors.json" with { type: "json" };
 
 type HexKey = `0x${string}`;
 
@@ -90,6 +90,12 @@ export function get_all(): Map<string, AddressInfo> {
 }
 
 /**
+ * CamelCase alias for {@link get_all}.
+ * @see get_all
+ */
+export const getAll = get_all;
+
+/**
  * Get data for one address
  * @param addr address in the range -32767 to 65535
  * @returns AddressInfo object or undefined. Fields may contain logic operators.
@@ -99,13 +105,20 @@ export function get_one(addr: number): AddressInfo | undefined {
 }
 
 /**
- * Get data for one address and split by context
- * @param addr Array of AddressInfo objects, one for each context, or undefined
+ * CamelCase alias for {@link get_one}.
+ * @see get_one
+ */
+export const getOne = get_one;
+
+/**
+ * Get data for one address and split by context.
+ * @param addr address in the range -32767 to 65535
+ * @returns Array of AddressInfo objects (one per context), or undefined if the address is unknown
  */
 export function get_one_and_split(addr: number): Array<AddressInfo> | undefined {
     const obj = get_one(addr);
     if (obj) {
-        let ans = new Array<AddressInfo>();
+        const ans = new Array<AddressInfo>();
         const num = obj.ctx ? obj.ctx.split('|').length : 1;
         // if one context do not split anything
         if (num == 1) {
@@ -120,6 +133,12 @@ export function get_one_and_split(addr: number): Array<AddressInfo> | undefined 
     }
     return undefined
 }
+
+/**
+ * CamelCase alias for {@link get_one_and_split}.
+ * @see get_one_and_split
+ */
+export const getOneAndSplit = get_one_and_split;
 
 /**
  * Get vendor's docstring from the map of entry points
@@ -147,6 +166,12 @@ export function get_vendor_docstring(
 }
 
 /**
+ * CamelCase alias for {@link get_vendor_docstring}.
+ * @see get_vendor_docstring
+ */
+export const getVendorDocstring = get_vendor_docstring;
+
+/**
  * Get the name of the vendor providing a docstring for the given address
  * @param addr address of the entry point
  * @returns name of vendor providing this docstring
@@ -160,6 +185,12 @@ export function get_vendor_name(addr: number): string | undefined {
 }
 
 /**
+ * CamelCase alias for {@link get_vendor_name}.
+ * @see get_vendor_name
+ */
+export const getVendorName = get_vendor_name;
+
+/**
  * Get context of a docstring for the given address
  * @param addr address of the entry point
  * @returns context of this docstring
@@ -171,3 +202,9 @@ export function get_vendor_ctx(addr: number): string | undefined {
     }
     return obj.ctx;
 }
+
+/**
+ * CamelCase alias for {@link get_vendor_ctx}.
+ * @see get_vendor_ctx
+ */
+export const getVendorCtx = get_vendor_ctx;

@@ -1,11 +1,11 @@
 import Ajv from "ajv";
 import * as assert from 'assert';
-import memmap from "../../map.json";
-import memmap_schema from "../../map.schema.json";
-import vendors from "../../vendors.json";
-import vendors_schema from "../../vendors.schema.json";
+import memmap from "../../map.json" with { type: "json" };
+import memmap_schema from "../../map.schema.json" with { type: "json" };
+import vendors from "../../vendors.json" with { type: "json" };
+import vendors_schema from "../../vendors.schema.json" with { type: "json" };
 
-const ajv = new Ajv();
+const ajv = new Ajv.Ajv;
 
 describe("json_schema", async function () {
     

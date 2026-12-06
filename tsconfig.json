@@ -1,14 +1,17 @@
 {
-	"compilerOptions": {
-		"module": "NodeNext",
-		"target": "ES2022",
-		"outDir": "build",
-		"sourceMap": true,
-		"rootDir": "src",
-		"strict": true,
-		"resolveJsonModule": true,
-		"esModuleInterop": true,
-		"types": ["node"]
-	},
-	"include": [ "src" ]
+  "compilerOptions": {
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "target": "ES2022",
+    "lib": ["ES2022"],
+    "strict": true,
+    "resolveJsonModule": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "noEmit": true
+  },
+  "include": [
+    "src/index.ts",
+    "src/**/*.json"
+  ]
 }

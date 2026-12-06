@@ -1,4 +1,4 @@
-import * as mochaIndex from './suite/index';
+import * as mochaIndex from './suite/index.js';
 
 async function main() {
   try {
